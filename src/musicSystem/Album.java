@@ -1,16 +1,16 @@
 package musicSystem;
 
 public class Album extends MediaItem {
-    private AlbumTrack[] tracks;
+    private Song[] tracks;
 
-    public Album(String title, String artist, AlbumTrack[] tracks) {
+    public Album(String title, String artist, Song[] tracks) {
         super(title, artist);
-        this.tracks = (tracks != null) ? tracks : new AlbumTrack[0];
+        this.tracks = (tracks != null) ? tracks : new Song[0];
     }
     
-    public Album(String title, String artist, String releaseDate, AlbumTrack[] tracks) {
+    public Album(String title, String artist, String releaseDate, Song[] tracks) {
         super(title, artist, releaseDate);
-        this.tracks = (tracks != null) ? tracks : new AlbumTrack[0];
+        this.tracks = (tracks != null) ? tracks : new Song[0];
     }
 
     private static int sumTrackDurations(Song[] tracks) {
@@ -26,7 +26,7 @@ public class Album extends MediaItem {
         return total;
     }
 
-    public AlbumTrack[] getTracks() {
+    public Song[] getTracks() {
         return tracks;
     }
 
@@ -39,7 +39,7 @@ public class Album extends MediaItem {
             return;
         }
         if (tracks[index] != null) {
-            tracks[index].printTree(depth);
+        	System.out.println(indent(depth) + (index + 1) +". " + tracks[index]);
         }
         printTracksRecursive(index + 1, depth);
     }

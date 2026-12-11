@@ -59,6 +59,16 @@ public class Library {
         return null;
     }
 
+    // Only add songs to playlists if the song already exists in the media library
+    public boolean addSongToPlaylist(String playlistName, String songTitle) {
+        Playlist playlist = findPlaylist(playlistName);
+        Song existingSong = findSong(songTitle);
+        if (playlist == null || existingSong == null) {
+            return false;
+        }
+        return playlist.addSong(existingSong);
+    }
+
     @Override
     public String toString() {
         return "Library{mediaItems=" + mediaItems.size() + ", playlists=" + playlists.size() + "}";

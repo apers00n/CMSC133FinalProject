@@ -84,6 +84,34 @@ public class Library {
         printItemsRecursive(playlists, 0, depth);
     }
 
+    
+    // saves content to file in an easily processable way
+    public void saveToFile(String filePath) throws IOException {
+        try (PrintWriter out = new PrintWriter(new FileWriter(filePath))) {
+            for (MediaItem item : mediaItems) {
+                if (item instanceof Song) {
+                	Song s = (Song) item;
+                    out.println("SINGLE|" + s.getTitle() + "|" + s.getArtist() + "|"
+                           + s.getDuration() + "|" + s.getReleaseDate());
+                } else if (item instanceof Album) {
+                    Album a = (Album) item;
+                    out.print("ALBUM|" + a.getTitle() + "|" + a.getArtist());
+                    for (int i = 0; i < a.getTracks().length; i++) {
+                    	Song t = a.getTracks()[i]; 
+                        out.print(";" + t.getTitle() + "," + t.getDuration() + "," + (i + 1));
+                    }
+                    out.println();
+                }
+            }
+            for (Playlist p : playlists) {
+                out.print("PLAYLIST|" + p.getName());
+                for (Song s : p.getSongs()) {
+                    out.print(";" + s.getTitle());
+                }
+                out.println();
+            }
+        }
+    }
 
     @Override
     public String toString() {

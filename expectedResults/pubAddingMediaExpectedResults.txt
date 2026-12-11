@@ -1,0 +1,3 @@
+Library{mediaItems=6, playlists=0}
+Found Rehab: Rehab(3:34) [Released: 2006-10-23]
+Found Bad Guy: Bad Guy(3:14)

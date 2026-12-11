@@ -1,0 +1,3 @@
+Single toString: Rehab(3:34) [Released: 2006-10-23]
+Album count in library: Library{mediaItems=6, playlists=1}
+Playlist count: 2

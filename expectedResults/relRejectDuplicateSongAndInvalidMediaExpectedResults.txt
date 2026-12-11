@@ -1,0 +1,4 @@
+After invalid media: Library{mediaItems=0, playlists=0}
+First add Diamonds: true
+Duplicate add Diamonds: false
+Playlist after duplicate attempt: Rihanna Mix (1 songs, 3:45)

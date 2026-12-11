@@ -14,6 +14,6 @@ public class Single extends Song {
 
     @Override
     public String toString() {
-        return this + " [Released: " + releaseDate + "]";
+        return super.toString() + " [Released: " + releaseDate + "]";
     }
 }

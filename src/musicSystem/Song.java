@@ -1,6 +1,6 @@
 package musicSystem;
 
-public abstract class Song extends MediaItem {
+public class Song extends MediaItem {
     protected int durationSeconds; // So subclasses can access it but keeps it private in general
 
     public Song(String title, String artist, int durationSeconds) {
@@ -10,6 +10,11 @@ public abstract class Song extends MediaItem {
 
     public int getDuration() {
         return durationSeconds;
+    }
+    
+    @Override
+    public void printTree(int depth) {
+        System.out.println(indent(depth) + "[Track] " + this);
     }
 
     @Override

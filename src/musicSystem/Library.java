@@ -1,7 +1,5 @@
 package musicSystem;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -89,8 +87,8 @@ public class Library {
     public void saveToFile(String filePath) throws IOException {
         try (PrintWriter out = new PrintWriter(new FileWriter(filePath))) {
             for (MediaItem item : mediaItems) {
-                if (item instanceof Song) {
-                	Song s = (Song) item;
+                if (item instanceof Single) {
+                	Single s = (Single) item;
                     out.println("SINGLE|" + s.getTitle() + "|" + s.getArtist() + "|"
                            + s.getDuration() + "|" + s.getReleaseDate());
                 } else if (item instanceof Album) {

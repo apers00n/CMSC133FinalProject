@@ -69,6 +69,22 @@ public class Library {
         return playlist.addSong(existingSong);
     }
 
+    private void printItemsRecursive(ArrayList<? extends Printable> items, int index, int depth) {
+        if (index >= items.size()) {
+            return;
+        }
+        items.get(index).printTree(depth);
+        printItemsRecursive(items, index + 1, depth);
+    }
+
+    public void printAll(int depth) {
+        System.out.println("=== Catalog (Singles & Albums) ===");
+        printItemsRecursive(mediaItems, 0, depth);
+        System.out.println("=== Playlists ===");
+        printItemsRecursive(playlists, 0, depth);
+    }
+
+
     @Override
     public String toString() {
         return "Library{mediaItems=" + mediaItems.size() + ", playlists=" + playlists.size() + "}";
